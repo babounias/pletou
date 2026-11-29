@@ -40,6 +40,12 @@ header.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height
 .finfo{font-size:12px;opacity:.9;margin-left:4px}
 .bfold{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:#fbfdfe}
 .bfold b{flex:1}
+.srow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 8px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:#fbfdfe}
+.srow input,.srow select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+table.sched td{padding:5px 7px;font-size:13px}
+table.sched td.sdt{white-space:nowrap;font-size:12px;line-height:1.25;font-variant-numeric:tabular-nums}
+table.sched td.num{white-space:nowrap}
+table.sched tr[data-act]:hover td{background:#e3f0f7}
 
 nav.tabs{position:sticky;top:0;z-index:20;background:var(--sky);border-bottom:1px solid var(--line)}
 .tabsin{max-width:1150px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
@@ -354,6 +360,29 @@ function render(){
   m.innerHTML=fn();
 }
 
+/* ---------- ΩΡΑΡΙΟ αγώνα ---------- */
+const WDAYS=['Κυρ','Δευ','Τρί','Τετ','Πέμ','Παρ','Σάβ'];
+function progPool(p){ if(!p) return null; if(p.pool==25||p.pool==50) return +p.pool; const m=String(p.race||'').match(/\((25|50)\s*μ/); return m?+m[1]:null; }
+function schedSorted(p){ return [...(p.sched||[])].sort((a,b)=>((a.date||'')+(a.start||'')).localeCompare((b.date||'')+(b.start||''))); }
+function schedResult(p,e,pool){ return S.individual.find(r=>r.time&&norm(r.race)===norm(p.race)&&r.stroke===e.stroke&&r.dist==e.dist&&r.pool==pool&&r.date>=p.start&&r.date<=(p.end||p.start)); }
+function schedHTML(p,R){
+  const L=schedSorted(p); if(!L.length) return '';
+  const pool=progPool(p)||50;
+  return `<table class="t sched" style="margin-top:10px">${L.map(e=>{
+    const d=e.date?`${WDAYS[new Date(e.date+'T12:00').getDay()]} ${fmtDate(e.date).replace(/\/\d{4}$/,'')}`:'';
+    const tm=esc(e.start||'')+(e.type==='warm'&&e.end?'–'+esc(e.end):'');
+    const dt=`<td class="sdt"><span class="muted">${d}</span><br><b>${tm}</b></td>`;
+    if(e.type==='warm') return `<tr>${dt}<td colspan="2"><i>🔥 Προθέρμανση</i></td></tr>`;
+    const rec=R[ekey(pool,e.stroke,e.dist)], res=schedResult(p,e,pool);
+    return `<tr data-act="schedRes" data-pid="${p.id}" data-sid="${e.id}" style="cursor:pointer" title="Πάτα για καταχώριση αποτελέσματος">${dt}<td><b>${e.dist}μ ${esc(e.stroke)}</b></td>
+      <td class="num">${res?`<span class="good">✔ ${fmtT(res.time)}</span>`:rec?`<span class="muted small">⭐</span> <span class="tm">${fmtT(rec.time)}</span>`:'<span class="muted small">πρώτη φορά</span>'}</td></tr>`;}).join('')}</table>`;
+}
+function schedOpen(pid,sid){
+  const p=S.program.find(x=>x.id===pid); const e=p&&(p.sched||[]).find(x=>x.id===sid); if(!e) return;
+  const m=[...S.individual].filter(x=>norm(x.race)===norm(p.race)).sort((a,b)=>a.date<b.date?1:-1)[0];
+  indForm({date:e.date||p.start,cat:currentCat(),race:p.race,org:p.org,venue:m?m.venue:'',pool:progPool(p)||50,stroke:e.stroke,dist:e.dist});
+}
+
 /* ---------- HOME ---------- */
 function vHome(){
   const R=records(), today=todayISO();
@@ -365,7 +394,9 @@ function vHome(){
   const lastDate=sorted[0]?.date; const lastRace=sorted[0]?.race;
   const last=sorted.filter(r=>r.race===lastRace&&daysBetween(r.date,lastDate)<=3);
   const pb=pbFlags();
-  const recent=Object.values(R).sort((a,b)=>a.date<b.date?1:-1).slice(0,6);
+  const nextFirst=[...S.program].filter(p=>(p.end||p.start)>=today).sort((a,b)=>a.start<b.start?-1:1)[0];
+  const recPool=progPool(nextFirst)===25?25:50;
+  const recent=Object.values(R).filter(r=>r.pool==recPool).sort((a,b)=>a.date<b.date?1:-1).slice(0,6);
   const im=S.images;
   let h=printHead('Σύνοψη')+`
   <div class="card hero">
@@ -388,13 +419,13 @@ function vHome(){
     h+=`<div class="card nextrace"><h3>📅 Επόμενος αγώνας</h3>
       <div class="race">${orgImg(next.org,'plogo')}<div><div style="font-weight:700">${esc(next.race)}</div>
       <div class="muted small">${fmtDate(next.start)}${next.end&&next.end!==next.start?' – '+fmtDate(next.end):''} · ${esc(next.place)} · ${esc(next.org)}</div></div></div>
-      <div style="margin-top:10px;font-size:20px;font-weight:800;color:var(--navy)">${dd<=0?'Σήμερα! 💪':dd===1?'Αύριο! 💪':'σε '+dd+' μέρες'}</div></div>`;
+      <div style="margin-top:10px;font-size:20px;font-weight:800;color:var(--navy)">${dd<=0?'Σήμερα! 💪':dd===1?'Αύριο! 💪':'σε '+dd+' μέρες'}</div>${schedHTML(next,R)}</div>`;
   }
   if(last.length){
     h+=`<div class="card"><h3>🏁 Τελευταίος αγώνας</h3><div class="race" style="margin-bottom:8px">${orgImg(last[0].org)}<div><b>${esc(last[0].race)}</b><div class="muted small">${fmtDate(last[last.length-1].date)} · ${esc(last[0].venue)} · Πισίνα ${last[0].pool}μ</div></div></div>
     <table class="t">${last.slice().reverse().map(r=>`<tr><td>${evName(r)}</td><td class="num tm">${fmtT(r.time)} ${R[ekey(r.pool,r.stroke,r.dist)]===r?'<span class="star" title="Ρεκόρ">⭐</span>':pb.has(r.id)?'🔹':''}</td><td class="num">${r.place?r.place+'η':''}${r.entries?' / '+r.entries:''}</td></tr>`).join('')}</table></div>`;
   }
-  h+=`<div class="card"><h3>⭐ Πιο πρόσφατα ρεκόρ</h3><table class="t">${recent.map(r=>`<tr><td>${evName(r)} <span class="pill ${r.pool==25?'p25':''}">${r.pool}μ</span></td><td class="num tm">${fmtT(r.time)}</td><td class="num muted small">${fmtDate(r.date)}</td></tr>`).join('')}</table></div>`;
+  h+=`<div class="card"><h3>⭐ Πιο πρόσφατα ρεκόρ · Πισίνα ${recPool}μ</h3><table class="t">${recent.map(r=>`<tr><td>${evName(r)} <span class="pill ${r.pool==25?'p25':''}">${r.pool}μ</span></td><td class="num tm">${fmtT(r.time)}</td><td class="num muted small">${fmtDate(r.date)}</td></tr>`).join('')}</table></div>`;
   h+=`</div>`+printFoot();
   return h;
 }
@@ -460,9 +491,14 @@ function indForm(r){
   const f=document.getElementById('frm');
   f.race.addEventListener('change',()=>{
     const m=[...S.individual].filter(x=>x.race===f.race.value).sort((a,b)=>a.date<b.date?1:-1)[0];
-    if(m){ if(!f.org.value) f.org.value=m.org; if(!f.venue.value) f.venue.value=m.venue; f.pool.value=m.pool; return; }
+    if(m){ if(!f.org.value) f.org.value=m.org; if(!f.venue.value) f.venue.value=m.venue; f.pool.value=m.pool;
+      const pg=S.program.find(x=>norm(x.race)===norm(f.race.value)&&(x.sched||[]).length);
+      if(pg){ const pl=progPool(pg)||m.pool; f.pool.value=pl; const ev=schedSorted(pg).filter(x=>x.type==='ev').find(x=>!schedResult(pg,x,pl)); if(ev){ f.stroke.value=ev.stroke; f.dist.value=ev.dist; if(ev.date) f.date.value=ev.date; } }
+      return; }
     const p=S.program.find(x=>x.race===f.race.value);
-    if(p){ if(!f.org.value) f.org.value=p.org; f.date.value=p.start; const pm=p.race.match(/\((\d+)μ/); if(pm) f.pool.value=pm[1]; }
+    if(p){ if(!f.org.value) f.org.value=p.org; f.date.value=p.start; const pl=progPool(p); if(pl) f.pool.value=pl;
+      const ev=schedSorted(p).filter(x=>x.type==='ev').find(x=>!schedResult(p,x,pl||50));
+      if(ev){ f.stroke.value=ev.stroke; f.dist.value=ev.dist; if(ev.date) f.date.value=ev.date; } }
   });
   f.onsubmit=e=>{
     e.preventDefault();
@@ -679,7 +715,7 @@ function chartSVG(arr,pool,stroke,dist){
 
 /* ---------- CALENDAR ---------- */
 function vCal(){
-  const today=todayISO(); const ps=[...S.program].sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
+  const R=records(); const today=todayISO(); const ps=[...S.program].sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
   const next=ps.find(p=>(p.end||p.start)>=today);
   let h=printHead('Πρόγραμμα αγώνων')+bar('📅 Πρόγραμμα αγώνων',`<button class="btn aqua" data-act="addCal">+ Νέος αγώνας</button>`);
   for(const p of ps){
@@ -691,7 +727,7 @@ function vCal(){
       ${orgImg(p.org,'plogo')}
       <div class="pbody"><div class="nm">${esc(p.race)}</div>
         <div class="muted small">${esc(p.org)} · ${esc(p.place)}${p.region?' ('+esc(p.region)+')':''}${p.no?' · Α/Α '+esc(p.no):''}</div>
-        <div class="small">${esc(p.cats)}${p.notes?' · <i>'+esc(p.notes)+'</i>':''}</div></div>
+        <div class="small">${esc(p.cats)}${p.notes?' · <i>'+esc(p.notes)+'</i>':''}${progPool(p)?' · <span class="pill '+(progPool(p)==25?'p25':'')+'">'+progPool(p)+'μ</span>':''}</div>${schedHTML(p,R)}</div>
       <div class="pright">
         <span class="cd">${past?(has?'✔ Αποτελέσματα':'Ολοκληρώθηκε'):dd<=0?'Τώρα!':dd===1?'Αύριο':'σε '+dd+' μέρες'}</span>
         <span class="actions"><button class="ib" data-act="editCal" data-id="${p.id}">✏️</button><button class="ib" data-act="delCal" data-id="${p.id}">🗑️</button></span></div>
@@ -699,23 +735,51 @@ function vCal(){
   }
   return h+printFoot();
 }
+let SD=null; // πρόχειρο ωραρίου
+function schedRead(){ const f=document.getElementById('frm'); if(!f||!SD) return;
+  SD.forEach(e=>{ const g=n=>{const el=f.querySelector(`[name="${n}_${e.id}"]`); return el?el.value:'';};
+    e.date=g('sd'); e.start=g('ss'); if(e.type==='warm') e.end=g('se'); else { e.stroke=g('sk'); e.dist=+g('sm'); } }); }
+function schedBox(){
+  const box=document.getElementById('schedBox'); if(!box) return;
+  const opt=(vals,cur,lab)=>vals.map(v=>`<option value="${v}" ${String(v)===String(cur)?'selected':''}>${lab?lab(v):v}</option>`).join('');
+  box.innerHTML=SD.length?SD.map(e=>`<div class="srow">
+    <b class="small" style="min-width:92px">${e.type==='warm'?'🔥 Προθέρμανση':'🏊 Αγώνισμα'}</b>
+    <input type="date" name="sd_${e.id}" value="${e.date||''}">
+    <input type="time" name="ss_${e.id}" value="${e.start||''}" title="Ώρα">
+    ${e.type==='warm'?`<span class="small muted">έως</span><input type="time" name="se_${e.id}" value="${e.end||''}" title="Ώρα λήξης">`
+      :`<select name="sm_${e.id}">${opt(DISTS,e.dist||50,v=>v+'μ')}</select><select name="sk_${e.id}">${opt(STROKES,e.stroke||'Ελεύθερο')}</select>`}
+    <button type="button" class="ib" data-act="schedDel" data-sid="${e.id}" title="Διαγραφή">🗑️</button></div>`).join('')
+    :'<div class="small muted">Δεν υπάρχει ωράριο ακόμα (προαιρετικό).</div>';
+}
+function schedAdd(type){ schedRead(); const f=document.getElementById('frm');
+  const last=SD[SD.length-1]; SD.push({id:uid(),type,date:last?.date||f.start.value||'',start:'',end:'',stroke:'Ελεύθερο',dist:50}); schedBox(); }
+function schedDel(id){ schedRead(); SD=SD.filter(e=>e.id!==id); schedBox(); }
 function calForm(p){
   const isNew=!p.id;
+  SD=(p.sched||[]).map(e=>({...e}));
+  const pp=progPool(p);
   openDlg(`<form id="frm"><h3>${isNew?'➕ Νέος αγώνας στο πρόγραμμα':'✏️ Διόρθωση αγώνα'}</h3><div class="fgrid">
     <label class="fld">Από<input type="date" name="start" required value="${p.start||''}"></label>
     <label class="fld">Έως<input type="date" name="end" value="${p.end||''}"></label>
     <label class="fld">Α/Α προγράμματος<input name="no" value="${esc(p.no??'')}"></label>
     <label class="fld wide">Αγώνας<input name="race" required value="${esc(p.race||'')}"></label>
+    <label class="fld">Πισίνα<select name="pool"><option value="" ${!pp?'selected':''}>— άγνωστη —</option><option value="50" ${pp==50?'selected':''}>50μ</option><option value="25" ${pp==25?'selected':''}>25μ</option></select></label>
     <label class="fld">Διοργανωτής<input name="org" list="dl-org" value="${esc(p.org||'')}"></label>
     <label class="fld">Τόπος<input name="place" value="${esc(p.place||'')}"></label>
     <label class="fld">Περιφέρεια<input name="region" value="${esc(p.region||'')}"></label>
     <label class="fld wide">Κατηγορίες<input name="cats" value="${esc(p.cats||'')}"></label>
     <label class="fld wide">Παρατηρήσεις<input name="notes" value="${esc(p.notes||'')}"></label>
   </div>${dl('dl-org',orgNames())}
+  <div class="sec-title">🕘 Ωράριο <span class="small muted" style="font-weight:400">(μπαίνει με σειρά ημερομηνίας & ώρας)</span></div>
+  <div id="schedBox"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn sm light" data-act="schedAdd" data-t="warm">+ Προθέρμανση</button><button type="button" class="btn sm aqua" data-act="schedAdd" data-t="ev">+ Αγώνισμα</button></div>
   <div class="dlgbtns"><button type="button" class="btn light" data-act="close">Ακύρωση</button><button class="btn">💾 Αποθήκευση</button></div></form>`);
+  schedBox();
   const f=document.getElementById('frm');
-  f.onsubmit=e=>{e.preventDefault();
-    const o={start:f.start.value,end:f.end.value||f.start.value,no:f.no.value.trim(),race:f.race.value.trim(),org:f.org.value.trim(),place:f.place.value.trim(),region:f.region.value.trim(),cats:f.cats.value.trim(),notes:f.notes.value.trim()};
+  f.race.addEventListener('change',()=>{ const m=f.race.value.match(/\((25|50)\s*μ/); if(m) f.pool.value=m[1]; });
+  f.onsubmit=e=>{e.preventDefault(); schedRead();
+    const o={start:f.start.value,end:f.end.value||f.start.value,no:f.no.value.trim(),race:f.race.value.trim(),pool:f.pool.value?+f.pool.value:null,org:f.org.value.trim(),place:f.place.value.trim(),region:f.region.value.trim(),cats:f.cats.value.trim(),notes:f.notes.value.trim(),
+      sched:SD.filter(x=>x.date||x.start||x.type==='ev').map(x=>x.type==='warm'?{id:x.id,type:'warm',date:x.date,start:x.start,end:x.end}:{id:x.id,type:'ev',date:x.date,start:x.start,stroke:x.stroke,dist:x.dist})};
     if(o.end<o.start){alert('Η ημερομηνία λήξης είναι πριν την έναρξη.');return;}
     if(isNew){o.id=uid();S.program.push(o);} else Object.assign(p,o);
     save(); closeDlg(); render(); toast('✔ Αποθηκεύτηκε');};
@@ -923,6 +987,9 @@ document.addEventListener('click',e=>{
     case 'toggleEmpty': S.settings.hideEmpty=!S.settings.hideEmpty; persist(); render(); break;
     case 'close': closeDlg(); break;
     case 'limAddCol': limAddCol(); break;
+    case 'schedAdd': schedAdd(t.dataset.t); break;
+    case 'schedDel': schedDel(t.dataset.sid); break;
+    case 'schedRes': schedOpen(t.dataset.pid,t.dataset.sid); break;
     case 'limDelCol': limDelCol(+t.dataset.i); break;
     case 'csv': doCSV(); break;
     case 'addInd': indForm({}); break;
