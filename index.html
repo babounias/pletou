@@ -4,10 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Πλετού – Κολύμβηση</title>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b2545">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{
   --navy:#0b2545; --navy2:#13315c; --aqua:#13c4d6; --aqua2:#0ea5b7; --sky:#eaf5fb;
@@ -36,6 +32,10 @@ header.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height
 .bk{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
 .bk.warn{background:#f59e0b;border-color:#f59e0b;color:#111}
 .bk.ok{background:#16a34a;border-color:#16a34a}
+.fbar{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.finfo{font-size:12px;opacity:.9;margin-left:4px}
+.bfold{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:#fbfdfe}
+.bfold b{flex:1}
 
 nav.tabs{position:sticky;top:0;z-index:20;background:var(--sky);border-bottom:1px solid var(--line)}
 .tabsin{max-width:1150px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
@@ -209,7 +209,7 @@ dialog::backdrop{background:rgba(11,37,69,.55)}
 <input type="file" id="bkIn" accept=".json,application/json" hidden>
 
 <script>
-const DATA = {"individual": [], "relays": [], "program": [{"no": 15, "start": "2026-11-07", "end": "2026-11-08", "race": "ΑΓΩΝΑΣ ΚΟΛΥΜΒΗΣΗΣ ΜΙΚΡΩΝ ΑΠΟΣΤΑΣΕΩΝ (25μ.)", "org": "ΚΟΕ", "region": "ΑΤΤΙΚΗΣ", "place": "ΑΘΗΝΑ", "cats": "ΠΡΟΑΓΩΝΙΣΤΙΚΕΣ", "notes": ""}, {"no": 26, "start": "2026-11-13", "end": "2026-11-15", "race": "6ο ΚΥΠΕΛΛΟ ΚΟΛΥΜΒΗΣΗΣ ΤΑΧΥΤΗΤΩΝ - Διασυλλογικός (50μ.)", "org": "ΑΟΝΣ \"ΜΙΛΩΝ\"", "region": "ΑΤΤΙΚΗΣ", "place": "ΑΘΗΝΑ", "cats": "ΑΓΩΝΙΣΤΙΚΕΣ/ΠΡΟΑΓΩΝΙΣΤΙΚΕΣ/ΜΙΝΙ", "notes": ""}, {"no": 34, "start": "2026-11-27", "end": "2026-11-29", "race": "10ο ΤΡΟΠΑΙΟ ΠΑΟ - Διασυλλογικός (50μ.)", "org": "ΠΑΟ", "region": "ΑΤΤΙΚΗΣ", "place": "ΑΘΗΝΑ", "cats": "ΠΡΟΑΓΩΝΙΣΤΙΚΕΣ/ΜΙΝΙ", "notes": ""}, {"no": 46, "start": "2026-12-18", "end": "2026-12-20", "race": "Διασυλλογικός Κολυμβητικός Αγώνας - Διασυλλογικός (50μ.)", "org": "ΠΑΝΙΩΝΙΟΣ", "region": "ΑΤΤΙΚΗΣ", "place": "ΑΘΗΝΑ", "cats": "ΑΓΩΝΙΣΤΙΚΕΣ/ΠΡΟΑΓΩΝΙΣΤΙΚΕΣ/ΜΙΝΙ", "notes": ""}, {"no": 52, "start": "2027-01-15", "end": "2027-01-17", "race": "OKEANOS SWIM MEET - Διεθνής Διασυλλογική συνάντηση (50μ.)", "org": "Ωκεανός", "region": "ΑΤΤΙΚΗΣ", "place": "ΑΘΗΝΑ", "cats": "ΑΓΩΝΙΣΤΙΚΕΣ/ΠΡΟΑΓΩΝΙΣΤΙΚΕΣ", "notes": ""}, {"no": 68, "start": "2027-01-30", "end": "2027-01-30", "race": "CGS SWIM CUP - Διεθνής Διασυλλογικός (50μ.)", "org": "CGS", "region": "ΑΤΤΙΚΗΣ", "place": "ΑΘΗΝΑ", "cats": "ΠΡΟΑΓΩΝΙΣΤΙΚΕΣ/ΜΙΝΙ", "notes": ""}, {"no": 83, "start": "2027-03-05", "end": "2027-03-07", "race": "ΕΑΡΙΝΟΙ ΑΓΩΝΕΣ - ΕΑΡΙΝΟ ΚΥΠΕΛΛΟ ΚΟΛΥΜΒΗΣΗΣ (50μ.)", "org": "ΚΟΕ", "region": "ΑΤΤΙΚΗΣ", "place": "ΑΘΗΝΑ", "cats": "ΠΡΟΑΓΩΝΙΣΤΙΚΕΣ/ΜΙΝΙ", "notes": ""}, {"no": 99, "start": "2027-03-19", "end": "2027-03-21", "race": "ΑΘΛΗΤΙΚΗ ΠΟΡΕΙΑ ΑΠΌ ΤΗΝ ΚΩΝΣΤΑΝΤΙΝΟΥΠΟΛΗ ΣΤΗΝ ΑΘΗΝΑ - Διεθνής διασυλλ. Συναντ. (50μ.)", "org": "Πέρα", "region": "ΑΤΤΙΚΗΣ", "place": "ΑΘΗΝΑ", "cats": "ΑΓΩΝΙΣΤΙΚΕΣ/ΠΡΟΑΓΩΝΙΣΤΙΚΕΣ/ΜΙΝΙ", "notes": ""}, {"no": 116, "start": "2027-04-17", "end": "2027-04-18", "race": "ACROPOLIS JUNIOR 2027 - Διεθνής Συνάντηση (50μ.)", "org": "ΚΟΕ", "region": "ΑΤΤΙΚΗΣ", "place": "ΑΘΗΝΑ", "cats": "ΠΡΟΑΓΩΝΙΣΤΙΚΕΣ", "notes": ""}, {"no": 120, "start": "2027-05-07", "end": "2027-05-09", "race": "6ο SWIM FAMILY CUP 2027 - Διασυλλογικός (50μ.)", "org": "Ηλυσιακός", "region": "ΑΤΤΙΚΗΣ", "place": "ΑΘΗΝΑ", "cats": "ΑΓΩΝΙΣΤΙΚΕΣ/ΠΡΟΑΓΩΝΙΣΤΙΚΕΣ/ΜΙΝΙ/MASTERS", "notes": ""}, {"no": 128, "start": "2027-05-15", "end": "2027-05-16", "race": "ΑΓΩΝΑΣ ΚΟΛΥΜΒΗΣΗΣ - Διασυλλογικός (50μ.)", "org": "ΟΛΥΜΠΙΑΔΑ 73 ΑΙΓΑΛΕΩ", "region": "ΑΤΤΙΚΗΣ", "place": "ΑΘΗΝΑ", "cats": "ΠΡΟΑΓΩΝΙΣΤΙΚΕΣ/ΜΙΝΙ", "notes": ""}, {"no": 135, "start": "2027-05-21", "end": "2027-05-23", "race": "ΑΓΩΝΕΣ ΚΟΛΥΜΒΗΣΗΣ - Διασυλλογικός (50μ.)", "org": "ΑΡΙΩΝ ΦΥΛΗΣ", "region": "ΑΤΤΙΚΗΣ", "place": "ΑΘΗΝΑ", "cats": "ΑΓΩΝΙΣΤΙΚΕΣ/ΠΡΟΑΓΩΝΙΣΤΙΚΕΣ/ΜΙΝΙ", "notes": ""}, {"no": 137, "start": "2027-05-22", "end": "2027-05-23", "race": "ΤΖΕΛΑΤΕΙΑ - Διασυλλογικός (50μ.)", "org": "ΝΟ ΒΟΥΛΙΑΓΜΕΝΗΣ", "region": "ΑΤΤΙΚΗΣ", "place": "ΑΘΗΝΑ", "cats": "ΑΓΩΝΙΣΤΙΚΕΣ/ΠΡΟΑΓΩΝΙΣΤΙΚΕΣ/ΜΙΝΙ", "notes": ""}, {"no": 142, "start": "2027-05-29", "end": "2027-05-30", "race": "ΡΕΣΤΕΙΑ 2027 - Διασυλλογικός (50μ.)", "org": "ΑΟ ΠΑΛΑΙΟΥ ΦΑΛΗΡΟΥ", "region": "ΑΤΤΙΚΗΣ", "place": "ΑΘΗΝΑ", "cats": "ΠΡΟΑΓΩΝΙΣΤΙΚΕΣ/ΜΙΝΙ", "notes": ""}, {"no": 156, "start": "2027-06-19", "end": "2027-06-20", "race": "ΘΕΡΙΝΟΙ ΑΓΩΝΕΣ ΚΟΛΥΜΒΗΣΗΣ (50μ.)", "org": "ΚΟΕ", "region": "ΑΤΤΙΚΗΣ", "place": "ΑΘΗΝΑ", "cats": "ΠΡΟΑΓΩΝΙΣΤΙΚΕΣ 11-12 ΕΤΩΝ", "notes": "Ημερομηνία: 19/6/2027 ή 3/7/2027 – 20/6/2027 ή 4/7/2027"}, {"no": 139, "start": "2027-05-29", "end": "2027-05-30", "race": "29οι ΙΩΝΙΚΟΙ ΑΓΩΝΕΣ ΚΟΛΥΜΒΗΣΗΣ - Διασυλλογικοί (50μ.)", "org": "ΟΕΑΝΑ ΒΟΛΟΥ", "region": "ΘΕΣΣΑΛΙΑΣ", "place": "ΒΟΛΟΣ", "cats": "ΠΡΟΑΓΩΝΙΣΤΙΚΕΣ/ΜΙΝΙ", "notes": ""}, {"no": 157, "start": "2027-06-19", "end": "2027-06-20", "race": "ΘΕΡΙΝΟΙ ΑΓΩΝΕΣ ΚΟΛΥΜΒΗΣΗΣ (50μ.)", "org": "ΚΟΕ", "region": "ΘΕΣΣΑΛΙΑΣ", "place": "ΛΑΡΙΣΑ", "cats": "ΠΡΟΑΓΩΝΙΣΤΙΚΕΣ/ΜΙΝΙ", "notes": ""}], "limits": {"title": "Όρια Επιλέκτων ΚΟΕ 2027", "cols": ["K14 (γεν. 2013) ΕΠΙΛΕΚΤΟΙ Α'", "K13 (γεν. 2014) ΕΠΙΛΕΚΤΟΙ Α'", "K13 (γεν. 2014) ΕΠΙΛΕΚΤΟΙ Β'", "K12 (γεν. 2015) ΕΠΙΛΕΚΤΟΙ Α'", "K12 (γεν. 2015) ΕΠΙΛΕΚΤΟΙ Β'"], "rows": [{"stroke": "Ελεύθερο", "dist": 50, "v": [2850, 2935, 3007, 3119, 3195]}, {"stroke": "Ελεύθερο", "dist": 100, "v": [6220, 6458, 6614, 6862, 7028]}, {"stroke": "Ελεύθερο", "dist": 200, "v": [13556, 14074, 14415, 14954, 15316]}, {"stroke": "Ελεύθερο", "dist": 400, "v": [28691, 29787, 30508, 31649, 32415]}, {"stroke": "Ελεύθερο", "dist": 800, "v": [59006, 61260, 62742, 65089, 66664]}, {"stroke": "Ελεύθερο", "dist": 1500, "v": [112890, 117497, 120953, null, null]}, {"stroke": "Ύπτιο", "dist": 50, "v": [3207, 3356, 3437, 3566, 3652]}, {"stroke": "Ύπτιο", "dist": 100, "v": [6932, 7313, 7487, 7770, 7955]}, {"stroke": "Ύπτιο", "dist": 200, "v": [14946, 15767, 16143, 16753, 17151]}, {"stroke": "Πρόσθιο", "dist": 50, "v": [3556, 3749, 3838, 3983, 4077]}, {"stroke": "Πρόσθιο", "dist": 100, "v": [7733, 8153, 8345, 8662, 8867]}, {"stroke": "Πρόσθιο", "dist": 200, "v": [16873, 17789, 18210, 18901, 19348]}, {"stroke": "Πεταλούδα", "dist": 50, "v": [3003, 3141, 3216, 3338, 3417]}, {"stroke": "Πεταλούδα", "dist": 100, "v": [6743, 7221, 7389, 7672, 7851]}, {"stroke": "Πεταλούδα", "dist": 200, "v": [14942, 15704, 16162, null, null]}, {"stroke": "Μικτή", "dist": 200, "v": [15298, 16002, 16383, 17002, 17407]}, {"stroke": "Μικτή", "dist": 400, "v": [32178, 33820, 34477, null, null]}], "notes": "Επίλεκτοι Α΄ (12-13 ετών): α. 1η έως 3η επίδοση ανά κατηγορία σε οποιοδήποτε ατομικό αγώνισμα. β. Α΄ όριο σε τουλάχιστον 2 ατομικά αγωνίσματα.\nΕπίλεκτοι Β΄: α. Α΄ όριο σε οποιοδήποτε ατομικό αγώνισμα. β. Β΄ όριο σε τουλάχιστον 2 ατομικά αγωνίσματα. γ. Β΄ όριο στα 200μ. Μικτής Ατομικής. δ. Συνδυασμός Β΄ ορίου και έως 15ης επίδοσης σε τουλάχιστον 2 ατομικά. ε. Έως 15η επίδοση σε τουλάχιστον 2 ατομικά αγωνίσματα.\nΕπικαιροποιήσεις 2026-27: 21.12.2026, 1.2.2027, 22.3.2027, 25.4.2027 & 23.5.2027."}, "targets": {"title": "Τελική Φάση ΠΠ Κ13 2026 (17-20/7/2026)", "rows": [{"stroke": "Ελεύθερο", "dist": 50, "lastFinal": 3219, "entrants": 39, "lastA": 2941, "gold": 2806}, {"stroke": "Ελεύθερο", "dist": 100, "lastFinal": 7115, "entrants": 37, "lastA": 6504, "gold": 6141}, {"stroke": "Ελεύθερο", "dist": 200, "lastFinal": 15350, "entrants": 30, "lastA": 14037, "gold": 13123}, {"stroke": "Ελεύθερο", "dist": 400, "lastFinal": 31255, "entrants": 24, "lastA": null, "gold": null}, {"stroke": "Ελεύθερο", "dist": 800, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Ελεύθερο", "dist": 1500, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Ύπτιο", "dist": 50, "lastFinal": 3743, "entrants": 40, "lastA": 3321, "gold": 3236}, {"stroke": "Ύπτιο", "dist": 100, "lastFinal": 8359, "entrants": 40, "lastA": 7256, "gold": 6916}, {"stroke": "Ύπτιο", "dist": 200, "lastFinal": 17695, "entrants": 29, "lastA": 16047, "gold": 14945}, {"stroke": "Πρόσθιο", "dist": 50, "lastFinal": 4217, "entrants": 41, "lastA": null, "gold": null}, {"stroke": "Πρόσθιο", "dist": 100, "lastFinal": 9206, "entrants": 40, "lastA": null, "gold": null}, {"stroke": "Πρόσθιο", "dist": 200, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Πεταλούδα", "dist": 50, "lastFinal": 3625, "entrants": 38, "lastA": 3190, "gold": 3004}, {"stroke": "Πεταλούδα", "dist": 100, "lastFinal": 8385, "entrants": 39, "lastA": 7199, "gold": 6680}, {"stroke": "Πεταλούδα", "dist": 200, "lastFinal": 18789, "entrants": 30, "lastA": 16339, "gold": 15064}, {"stroke": "Μικτή", "dist": 200, "lastFinal": 17314, "entrants": 31, "lastA": 16235, "gold": 15152}, {"stroke": "Μικτή", "dist": 400, "lastFinal": 37428, "entrants": 17, "lastA": null, "gold": null}]}, "athlete": {"first": "", "last": "", "am": "", "born": "", "club": "", "nick": "Πλετού"}};
+const DATA = {"individual": [], "relays": [], "program": [], "limits": {"title": "Όρια", "cols": [], "rows": [{"stroke": "Ελεύθερο", "dist": 50, "v": []}, {"stroke": "Ελεύθερο", "dist": 100, "v": []}, {"stroke": "Ελεύθερο", "dist": 200, "v": []}, {"stroke": "Ελεύθερο", "dist": 400, "v": []}, {"stroke": "Ελεύθερο", "dist": 800, "v": []}, {"stroke": "Ελεύθερο", "dist": 1500, "v": []}, {"stroke": "Ύπτιο", "dist": 50, "v": []}, {"stroke": "Ύπτιο", "dist": 100, "v": []}, {"stroke": "Ύπτιο", "dist": 200, "v": []}, {"stroke": "Πρόσθιο", "dist": 50, "v": []}, {"stroke": "Πρόσθιο", "dist": 100, "v": []}, {"stroke": "Πρόσθιο", "dist": 200, "v": []}, {"stroke": "Πεταλούδα", "dist": 50, "v": []}, {"stroke": "Πεταλούδα", "dist": 100, "v": []}, {"stroke": "Πεταλούδα", "dist": 200, "v": []}, {"stroke": "Μικτή", "dist": 200, "v": []}, {"stroke": "Μικτή", "dist": 400, "v": []}], "notes": ""}, "targets": {"title": "Στόχοι", "rows": [{"stroke": "Ελεύθερο", "dist": 50, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Ελεύθερο", "dist": 100, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Ελεύθερο", "dist": 200, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Ελεύθερο", "dist": 400, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Ελεύθερο", "dist": 800, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Ελεύθερο", "dist": 1500, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Ύπτιο", "dist": 50, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Ύπτιο", "dist": 100, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Ύπτιο", "dist": 200, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Πρόσθιο", "dist": 50, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Πρόσθιο", "dist": 100, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Πρόσθιο", "dist": 200, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Πεταλούδα", "dist": 50, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Πεταλούδα", "dist": 100, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Πεταλούδα", "dist": 200, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Μικτή", "dist": 200, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}, {"stroke": "Μικτή", "dist": 400, "lastFinal": null, "entrants": null, "lastA": null, "gold": null}]}, "athlete": {"first": "", "last": "", "am": "", "born": "", "club": "", "nick": ""}};
 const KEY='pletou_v1';
 const STROKES=['Ελεύθερο','Ύπτιο','Πρόσθιο','Πεταλούδα','Μικτή'];
 const DISTS=[25,50,100,200,400,800,1500];
@@ -220,7 +220,7 @@ const MONTHS=['Ιαν','Φεβ','Μαρ','Απρ','Μάι','Ιουν','Ιουλ'
 
 let S, tab='home';
 const FSA=typeof window.showOpenFilePicker==='function';
-let fileHandle=null, filePerm='none';
+let fileHandle=null;
 let F={pool:'',stroke:'',dist:'',q:'',year:''};
 let chartSel=null;
 
@@ -244,6 +244,8 @@ function parseT(s){
   return m*6000+sec*100+c;
 }
 function fmtDate(d){ if(!d) return ''; const [y,m,dd]=d.split('-'); return `${+dd}/${+m}/${y}`; }
+function fmtStamp(iso){ const t=new Date(iso); if(isNaN(t)) return '—'; return `${t.getDate()}/${t.getMonth()+1}/${t.getFullYear()} ${pad(t.getHours())}:${pad(t.getMinutes())}`; }
+function stampName(sec){ const t=new Date(); return `${t.getFullYear()}_${pad(t.getMonth()+1)}_${pad(t.getDate())}_${pad(t.getHours())}-${pad(t.getMinutes())}${sec?'-'+pad(t.getSeconds()):''}`; }
 const todayISO=()=>{const t=new Date();return `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`};
 const daysBetween=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 const evName=(r)=>`${r.dist}μ ${r.stroke}`;
@@ -255,17 +257,20 @@ function fresh(){
   const d=JSON.parse(JSON.stringify(DATA));
   d.individual.forEach(x=>x.id=uid()); d.relays.forEach(x=>x.id=uid()); d.program.forEach(x=>x.id=uid());
   return {app:'Pletou',v:1,athlete:d.athlete,images:{},orgLogos:{},orgsExtra:[],individual:d.individual,relays:d.relays,program:d.program,
-          limits:d.limits,targets:d.targets,settings:{limA:3,limB:4},lastBackup:null,dirty:true,savedAt:''};
+          limits:d.limits,targets:d.targets,settings:{limA:0,limB:1},lastBackup:null,dirty:false,savedAt:'',fileSavedAt:''};
 }
+function fixS(){ S.settings=S.settings||{limA:0,limB:1}; S.orgsExtra=S.orgsExtra||[]; S.images=S.images||{}; S.orgLogos=S.orgLogos||{};
+  S.individual=S.individual||[]; S.relays=S.relays||[]; S.program=S.program||[]; S.athlete=S.athlete||{};
+  const f=fresh(); S.limits=S.limits||f.limits; S.limits.cols=S.limits.cols||[]; S.targets=S.targets||f.targets; }
 function load(){
-  try{const t=localStorage.getItem(KEY); if(t){S=JSON.parse(t); S.settings=S.settings||{limA:3,limB:4}; S.orgsExtra=S.orgsExtra||[]; S.images=S.images||{}; S.orgLogos=S.orgLogos||{}; S.program=S.program.filter(p=>!(p.race==='Αγώνας'&&p.org==='Διοργανωτής')); return;}}catch(e){}
+  try{const t=localStorage.getItem(KEY); if(t){S=JSON.parse(t); fixS(); return;}}catch(e){}
   S=fresh(); persist();
 }
 function persist(){
   try{localStorage.setItem(KEY,JSON.stringify(S)); return true;}
   catch(e){alert('⚠️ Δεν ήταν δυνατή η αποθήκευση. Ίσως οι φωτογραφίες είναι πολλές/μεγάλες. Κάνε «Αρχείο ασφαλείας» και αφαίρεσε κάποια φωτογραφία.'); return false;}
 }
-function save(){ S.dirty=true; S.savedAt=new Date().toISOString(); persist(); scheduleWrite(); renderHeader(); }
+function save(){ S.dirty=true; S.savedAt=new Date().toISOString(); persist(); renderHeader(); }
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
 
 /* ---------- derived ---------- */
@@ -305,19 +310,21 @@ function fullName(){ return `${S.athlete.first||''} ${S.athlete.last||''}`.trim(
 /* ---------- header / tabs ---------- */
 function renderHeader(){
   const a=S.athlete, im=S.images;
-  let bk;
-  if(fileHandle&&filePerm==='granted') bk=`<button class="bk ok noprint" data-tab="set">☁️ ${esc(fileHandle.name)} ${S.dirty?'· αποθήκευση…':'✓'}</button>`;
-  else if(fileHandle) bk=`<button class="bk warn noprint" data-act="reconnect">🔗 Πάτα εδώ για σύνδεση με το Drive</button>`;
-  else if(FSA) bk=`<button class="bk warn noprint" data-tab="set">🔗 Σύνδεσε το αρχείο του Drive</button>`;
-  else bk = S.dirty
-    ? `<button class="bk warn noprint" data-act="backup">⚠️ Αλλαγές χωρίς αρχείο ασφαλείας – πάτα εδώ 💾</button>`
-    : `<button class="bk noprint" data-act="openfile">📂 Άνοιγμα αρχείου</button>`;
+  const fname=fileHandle?fileHandle.name:(S.fileName||'');
+  const last=S.fileSavedAt?fmtStamp(S.fileSavedAt):'—';
+  const sub=[fullName(),a.club,a.am?'ΑΜ '+a.am:''].filter(Boolean).map(esc).join(' · ');
   document.getElementById('hdr').innerHTML=`
     ${im.photo?`<img class="avatar" src="${im.photo}" alt="">`:`<div class="avatar">🏊‍♀️</div>`}
     <div class="htitle"><h1><span>${esc(a.nick||'Πλετού')}</span></h1>
-      <div class="sub">${[fullName(),a.club,a.am?'ΑΜ '+a.am:''].filter(Boolean).map(esc).join(' · ')}</div></div>
+      <div class="sub">${sub||'Πάτα 📂 Load για να ανοίξεις αρχείο ή ⚙️ Ρυθμίσεις για νέο αθλητή'}</div></div>
     <div class="hlogos">${im.club?`<img src="${im.club}" alt="σωματείο" title="${esc(a.club)}">`:''}${im.koe?`<img src="${im.koe}" alt="ΚΟΕ" title="ΚΟΕ">`:''}</div>
-    ${bk}`;
+    <div class="fbar noprint">
+      <button class="bk ${S.dirty?'warn':''}" data-act="fsave">💾 Save</button>
+      <button class="bk" data-act="fsaveas">💾 Save as</button>
+      <button class="bk" data-act="fload">📂 Load</button>
+      <button class="bk" data-act="fnew">🆕 ΝΕΟ</button>
+      <span class="finfo">${fname?'📄 '+esc(fname)+' · ':''}Τελευταίο σώσιμο: <b>${last}</b>${S.dirty?' · <span style="color:#fbbf24">⚠️ αλλαγές χωρίς Save</span>':''}</span>
+    </div>`;
 }
 function renderTabs(){
   document.getElementById('tabs').innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?'on':''}" data-tab="${k}">${l}</button>`).join('');
@@ -342,11 +349,6 @@ function render(){
 
 /* ---------- HOME ---------- */
 function vHome(){
-  if(!S.individual.length&&!S.relays.length) return `<div class="card" style="text-align:center;padding:30px 18px">
-    <div style="font-size:60px">🏊‍♀️</div><h2 style="color:var(--navy);margin:6px 0">Καλώς ήρθες στο Πλετού!</h2>
-    <p class="muted">Για να δεις τα αποτελέσματα, άνοιξε το αρχείο <b>Pletou_asfaleias.json</b> από το Google Drive.</p>
-    <button class="btn" data-act="openfile" style="font-size:17px;padding:12px 20px">📂 Άνοιγμα αρχείου</button>
-    ${FSA?`<p class="small muted" style="margin-top:14px">Στον υπολογιστή μπορείς και να το <a href="#" data-tab="set">συνδέσεις μόνιμα</a> από τις Ρυθμίσεις.</p>`:''}</div>`;
   const R=records(), today=todayISO();
   const recCount=Object.keys(R).length;
   const races=new Set(S.individual.map(r=>r.date.slice(0,7)+'|'+norm(r.race))).size;
@@ -361,8 +363,8 @@ function vHome(){
   let h=printHead('Σύνοψη')+`
   <div class="card hero">
     ${im.photo?`<img class="big" src="${im.photo}">`:`<div class="big">🏊‍♀️</div>`}
-    <div style="flex:1;min-width:200px"><h2>${esc(fullName())}</h2>
-      <div class="muted">${esc(S.athlete.club||'')} · ${esc(currentCat())}${S.athlete.am?' · ΑΜ '+esc(S.athlete.am):''}</div>
+    <div style="flex:1;min-width:200px"><h2>${esc(fullName())||'<span class="muted">Νέος αθλητής</span>'}</h2>
+      <div class="muted">${[S.athlete.club,currentCat(),S.athlete.am?'ΑΜ '+S.athlete.am:''].filter(Boolean).map(esc).join(' · ')}</div>
       ${!im.photo?`<div class="small noprint" style="margin-top:6px">📸 <a href="#" data-tab="set">Ανέβασε φωτογραφία από τις Ρυθμίσεις</a></div>`:''}
     </div>
     <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn aqua" data-act="addInd">+ Νέο αποτέλεσμα</button><button class="btn light" data-act="print" data-o="portrait">🖨️ Εκτύπωση</button></div>
@@ -545,46 +547,55 @@ function vLim(){
   const sel=(k,cur,allowNone)=>`<select data-lim="${k}">${allowNone?`<option value="-1" ${cur<0?'selected':''}>— κανένα —</option>`:''}${L.cols.map((c,i)=>`<option value="${i}" ${i===cur?'selected':''}>${esc(c)}</option>`).join('')}</select>`;
   const aOk=rows.filter(x=>x.dA!=null&&x.dA<=0).length, bOk=rows.filter(x=>x.dB!=null&&x.dB<=0).length;
   const dcell=(d)=>d==null?'<td class="num empty">—</td>':`<td class="num ${d<=0?'good okc':'bad'}" data-l="">${d<=0?'✅ ':''}${fmtDiff(d)}</td>`;
-  let h=printHead(L.title)+bar('🎯 '+esc(L.title),`<button class="btn light" data-act="editLim">✏️ Αλλαγή ορίων</button>`)+`
+  let h=printHead(L.title||'Όρια')+bar('🎯 '+esc(L.title||'Όρια'),`<button class="btn light" data-act="editLim">✏️ Αλλαγή ορίων</button>`)+`
    <div class="filters noprint"><label class="small">Όριο Α: ${sel('limA',a)}</label><label class="small">Όριο Β: ${sel('limB',b,true)}</label></div>
-   <div class="print-only small">Όριο Α: ${esc(L.cols[a])}${b>=0?' · Όριο Β: '+esc(L.cols[b]):''}</div>
+   ${L.cols.length?'':'<div class="card small">Δεν υπάρχουν όρια ακόμα. Πάτα <b>✏️ Αλλαγή ορίων</b> → <b>+ Νέα στήλη ορίων</b>.</div>'}<div class="print-only small">Όριο Α: ${esc(L.cols[a]||'')}${b>=0?' · Όριο Β: '+esc(L.cols[b]):''}</div>
    <div class="grid g4" style="margin-bottom:12px"><div class="stat"><b>${aOk}</b><span>Όρια Α΄ που πέτυχε</span></div><div class="stat"><b>${bOk}</b><span>Όρια Β΄ που πέτυχε</span></div></div>
    <div class="muted small" style="margin-bottom:8px">Συγκρίνονται τα ρεκόρ σε πισίνα 50μ. Διαφορά «+» = πόσο πιο αργή είναι ακόμα από το όριο · «−» = πιο γρήγορη ✅</div>
-   <table class="t cards"><thead><tr><th>Αγώνισμα</th><th class="num">Όριο Α</th><th class="num">Όριο Β</th><th class="num">${esc(S.athlete.first||'Δανάη')}</th><th>Ημ/νία</th><th class="num">Διαφορά Α</th><th class="num">Διαφορά Β</th></tr></thead><tbody>`;
+   <table class="t cards"><thead><tr><th>Αγώνισμα</th><th class="num">Όριο Α</th><th class="num">Όριο Β</th><th class="num">${esc(S.athlete.first||'Αθλητής')}</th><th>Ημ/νία</th><th class="num">Διαφορά Α</th><th class="num">Διαφορά Β</th></tr></thead><tbody>`;
   for(const x of rows){
     h+=`<tr><td data-l="Αγώνισμα"><b>${x.dist}μ ${x.stroke}</b></td><td class="num" data-l="Όριο Α">${fmtT(x.A)}</td><td class="num" data-l="Όριο Β">${fmtT(x.B)}</td>
-     <td class="num tm" data-l="${esc(S.athlete.first||'Δανάη')}">${fmtT(x.t)}</td><td class="small" data-l="Ημ/νία">${x.rec?fmtDate(x.rec.date):''}</td>
+     <td class="num tm" data-l="${esc(S.athlete.first||'Αθλητής')}">${fmtT(x.t)}</td><td class="small" data-l="Ημ/νία">${x.rec?fmtDate(x.rec.date):''}</td>
      ${dcell(x.dA).replace('data-l=""','data-l="Διαφορά Α"')}${dcell(x.dB).replace('data-l=""','data-l="Διαφορά Β"')}</tr>`;
   }
   h+=`</tbody></table>${L.notes?`<div class="card small" style="margin-top:14px;white-space:pre-line"><h3>📋 Κριτήρια</h3>${esc(L.notes)}</div>`:''}`;
   return h+printFoot();
 }
-function limForm(){
+let LD=null; // πρόχειρο της φόρμας ορίων
+function limRead(){ const f=document.getElementById('frm'); if(!f||!LD) return;
+  LD.title=f.title.value; LD.notes=f.notes.value;
+  LD.cols=LD.cols.map((c,i)=>f['col'+i].value);
+  LD.rows.forEach((r,j)=>{ r.v=LD.cols.map((_,i)=>f['v'+j+'_'+i].value); }); }
+function limAddCol(){ limRead(); LD.cols.push('Νέο όριο'); LD.rows.forEach(r=>r.v.push('')); limForm(true); }
+function limDelCol(i){ limRead(); if(!confirm('Διαγραφή της στήλης «'+LD.cols[i]+'»;')) return; LD.cols.splice(i,1); LD.rows.forEach(r=>r.v.splice(i,1)); limForm(true); }
+function limForm(keep){
   const L=S.limits;
+  if(!keep) LD={title:L.title||'',notes:L.notes||'',cols:[...L.cols],rows:L.rows.map(r=>({stroke:r.stroke,dist:r.dist,v:L.cols.map((_,i)=>r.v[i]?fmtT(r.v[i]):'')}))};
   openDlg(`<form id="frm"><h3>✏️ Αλλαγή ορίων</h3>
-    <label class="fld">Τίτλος<input name="title" value="${esc(L.title)}"></label>
-    <div class="muted small" style="margin:8px 0">Γράψε χρόνους π.χ. 31,19 ή 1:08,62. Άδειο = δεν υπάρχει όριο.</div>
-    <div style="overflow-x:auto"><table class="ltab"><tr><th>Αγώνισμα</th>${L.cols.map((c,i)=>`<th><input name="col${i}" value="${esc(c)}" style="width:120px;text-align:left"></th>`).join('')}</tr>
-    ${L.rows.map((r,j)=>`<tr><td><b>${r.dist}μ ${r.stroke}</b></td>${r.v.map((v,i)=>`<td><input name="v${j}_${i}" value="${v?fmtT(v):''}"></td>`).join('')}</tr>`).join('')}</table></div>
-    <label class="fld" style="margin-top:10px">Κριτήρια / σημειώσεις<textarea name="notes" rows="5">${esc(L.notes||'')}</textarea></label>
+    <label class="fld">Τίτλος<input name="title" value="${esc(LD.title)}" placeholder="π.χ. Όρια Επιλέκτων ΚΟΕ 2027"></label>
+    <div class="muted small" style="margin:8px 0">Κάθε στήλη είναι ένα σετ ορίων (π.χ. «K12 Επίλεκτοι Α'»). Γράψε χρόνους π.χ. 31,19 ή 1:08,62. Άδειο = δεν υπάρχει όριο.</div>
+    <button type="button" class="btn sm aqua" data-act="limAddCol">+ Νέα στήλη ορίων</button>
+    <div style="overflow-x:auto;margin-top:8px"><table class="ltab"><tr><th>Αγώνισμα</th>${LD.cols.map((c,i)=>`<th><input name="col${i}" value="${esc(c)}" style="width:120px;text-align:left"><button type="button" class="ib" data-act="limDelCol" data-i="${i}" title="Διαγραφή στήλης">🗑️</button></th>`).join('')}</tr>
+    ${LD.rows.map((r,j)=>`<tr><td><b>${r.dist}μ ${r.stroke}</b></td>${LD.cols.map((_,i)=>`<td><input name="v${j}_${i}" value="${esc(r.v[i]||'')}"></td>`).join('')}</tr>`).join('')}</table></div>
+    <label class="fld" style="margin-top:10px">Κριτήρια / σημειώσεις<textarea name="notes" rows="5">${esc(LD.notes)}</textarea></label>
     <div class="dlgbtns"><button type="button" class="btn light" data-act="close">Ακύρωση</button><button class="btn">💾 Αποθήκευση</button></div></form>`);
   const f=document.getElementById('frm');
-  f.onsubmit=e=>{e.preventDefault(); let bad=null;
-    const rows=L.rows.map((r,j)=>({...r,v:r.v.map((_,i)=>{const t=parseT(f['v'+j+'_'+i].value); if(Number.isNaN(t)) bad=`${r.dist}μ ${r.stroke}`; return t;})}));
+  f.onsubmit=e=>{e.preventDefault(); limRead(); let bad=null;
+    const rows=LD.rows.map(r=>({stroke:r.stroke,dist:r.dist,v:r.v.map(s=>{const t=parseT(s); if(Number.isNaN(t)) bad=`${r.dist}μ ${r.stroke}`; return t;})}));
     if(bad){alert('Λάθος χρόνος στο '+bad);return;}
-    L.rows=rows; L.cols=L.cols.map((_,i)=>f['col'+i].value.trim()); L.title=f.title.value.trim(); L.notes=f.notes.value;
+    L.rows=rows; L.cols=LD.cols.map(c=>c.trim()); L.title=LD.title.trim(); L.notes=LD.notes;
+    const n=L.cols.length; if(S.settings.limA>=n) S.settings.limA=0; if(S.settings.limB>=n) S.settings.limB=n>1?1:-1;
     save(); closeDlg(); render(); toast('✔ Τα όρια αποθηκεύτηκαν');};
 }
-
 /* ---------- TARGETS ---------- */
 function vTg(){
   const R=records(), T=S.targets;
   const g=(t,x)=>(!t||!x)?'<span class="empty">—</span>':`<span>${fmtT(x)} <span class="${t-x<=0?'good':'bad'} small">(${t-x<=0?'✅ ':''}${fmtDiff(t-x)})</span></span>`;
-  let h=printHead(T.title)+bar('🏆 '+esc(T.title),`<button class="btn light" data-act="editTg">✏️ Αλλαγή στόχων</button>`)+`
+  let h=printHead(T.title||'Στόχοι')+bar('🏆 '+esc(T.title||'Στόχοι'),`<button class="btn light" data-act="editTg">✏️ Αλλαγή στόχων</button>`)+`
    <div class="muted small" style="margin-bottom:8px">Σύγκριση των ρεκόρ σε πισίνα 50μ. Σε παρένθεση: πόσο απέχει (+ πιο αργή, − πιο γρήγορη).</div>
-   <table class="t cards"><thead><tr><th>Αγώνισμα</th><th class="num">${esc(S.athlete.first||'Δανάη')}</th><th>Τελευταία τελικής φάσης</th><th class="num">Συμμετ.</th><th>Τελευταία τελικού</th><th>Χρυσό</th></tr></thead><tbody>`;
+   <table class="t cards"><thead><tr><th>Αγώνισμα</th><th class="num">${esc(S.athlete.first||'Αθλητής')}</th><th>Τελευταία τελικής φάσης</th><th class="num">Συμμετ.</th><th>Τελευταία τελικού</th><th>Χρυσό</th></tr></thead><tbody>`;
   for(const x of T.rows){ const r=R[ekey(50,x.stroke,x.dist)]; const t=r?.time;
-    h+=`<tr><td data-l="Αγώνισμα"><b>${x.dist}μ ${x.stroke}</b></td><td class="num tm" data-l="${esc(S.athlete.first||'Δανάη')}">${fmtT(t)}</td>
+    h+=`<tr><td data-l="Αγώνισμα"><b>${x.dist}μ ${x.stroke}</b></td><td class="num tm" data-l="${esc(S.athlete.first||'Αθλητής')}">${fmtT(t)}</td>
       <td data-l="Τελευταία τελ. φάσης" class="${t&&x.lastFinal&&t<=x.lastFinal?'okc':''}">${g(t,x.lastFinal)}</td><td class="num" data-l="Συμμετέχουσες">${x.entrants??''}</td>
       <td data-l="Τελευταία τελικού" class="${t&&x.lastA&&t<=x.lastA?'okc':''}">${g(t,x.lastA)}</td><td data-l="Χρυσό">${g(t,x.gold)}</td></tr>`;
   }
@@ -712,21 +723,19 @@ function imgBox(kind,label,src,round){
 function vSet(){
   const a=S.athlete, im=S.images;
   let h=`<div class="bar"><h2>⚙️ Ρυθμίσεις</h2></div>`+`
-  <div class="card"><h3>☁️ Αρχείο στο Google Drive</h3>
-   ${FSA?(fileHandle?`<p style="margin-top:0">Συνδεδεμένο με: <b>${esc(fileHandle.name)}</b> ${filePerm==='granted'?'<span class="good">✓ ενεργό</span>':'<span class="bad">— θέλει έγκριση</span>'}</p>
-     <p class="small muted">Κάθε αλλαγή γράφεται αμέσως σε αυτό το αρχείο. Όταν ανοίγεις το Πλετού, διαβάζει από εκεί τα πιο πρόσφατα.</p>
-     <div style="display:flex;gap:8px;flex-wrap:wrap">${filePerm!=='granted'?'<button class="btn" data-act="reconnect">🔗 Ενεργοποίηση</button>':''}<button class="btn light" data-act="linkOpen">🔄 Άλλο αρχείο</button><button class="btn light" data-act="unlink">✖ Αποσύνδεση</button></div>`
-     :`<p style="margin-top:0" class="small">Διάλεξε το αρχείο μέσα στον φάκελο <b>Google Drive</b> του υπολογιστή (από το πρόγραμμα «Google Drive για υπολογιστή»). Μετά, όλα σώζονται και διαβάζονται από εκεί αυτόματα.</p>
-     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="linkNew">🆕 Δημιουργία αρχείου στο Drive</button><button class="btn light" data-act="linkOpen">📂 Σύνδεση με υπάρχον αρχείο</button></div>`)
-   :`<p style="margin-top:0" class="small">Σε αυτή τη συσκευή (κινητό) το αρχείο ανοίγει με το κουμπί <b>📂 Άνοιγμα αρχείου</b>: διάλεξε <b>Drive</b> και μετά το <b>Pletou_asfaleias.json</b>.</p>`}
+  <div class="card"><h3>💾 Αρχείο & Backup</h3>
+   <p style="margin-top:0" class="small">Τρέχον αρχείο: <b>${esc(fileHandle?fileHandle.name:(S.fileName||'— (δεν έχει σωθεί ακόμα)'))}</b> · Τελευταίο σώσιμο: <b>${S.fileSavedAt?fmtStamp(S.fileSavedAt):'—'}</b></p>
+   <p class="small muted">💾 <b>Save</b> = γράφει πάνω στο ίδιο αρχείο · 💾 <b>Save as</b> = νέο αρχείο με όνομα π.χ. ${stampName()}_pletou.json · 📂 <b>Load</b> = ανοίγει αρχείο · 🆕 <b>ΝΕΟ</b> = άδειασμα για νέο αθλητή.</p>
+   ${FSA?`<div class="sec-title" style="margin-top:10px">📁 Φάκελοι backup σε αυτόν τον υπολογιστή</div>
+     <p class="small muted" style="margin-top:0">Σε κάθε Save / Save as γράφεται αντίγραφο με το ίδιο όνομα σε κάθε φάκελο εδώ (π.χ. X: και C:), και μέσα στον υποφάκελο <b>backup</b> κρατιούνται τα 5 τελευταία σωσίματα με ημερομηνία-ώρα. Η λίστα είναι μόνο για αυτόν τον υπολογιστή.</p>
+     ${bkFolders.length?bkFolders.map((f,i)=>`<div class="bfold">📁 <b>${esc(f.name)}</b><span class="small ${f.ok?'good':'muted'}">${f.ok?'✓':'θα ζητηθεί έγκριση στο Save'}</span><button class="ib" data-act="bkDel" data-i="${i}" title="Αφαίρεση">🗑️</button></div>`).join(''):'<div class="small muted" style="margin-bottom:6px">Δεν έχει δηλωθεί κανένας φάκελος.</div>'}
+     <button class="btn sm" data-act="bkAdd">+ Προσθήκη φακέλου backup</button>`
+   :`<p class="small muted">Σε αυτή τη συσκευή (κινητό) το Save κατεβάζει το αρχείο στις «Λήψεις» και το Load το ανοίγει από εκεί ή από το Drive. Φάκελοι backup υπάρχουν μόνο στον Chrome υπολογιστή.</p>`}
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-    <button class="btn light" data-act="openfile">📂 Άνοιγμα αρχείου</button>
-    <button class="btn light" data-act="backup">💾 Κατέβασμα αντιγράφου</button>
     <button class="btn light" data-act="csv">📊 Εξαγωγή ατομικών σε Excel</button></div>
-   <div class="small muted" style="margin-top:8px">Τελευταία αλλαγή: ${S.savedAt?fmtDate(S.savedAt.slice(0,10))+' '+S.savedAt.slice(11,16)+' UTC':'—'}</div>
   </div>
   <div class="grid g2">
-   <div class="card"><h3>👧 Στοιχεία αθλήτριας</h3><form id="athF"><div class="fgrid">
+   <div class="card"><h3>👤 Στοιχεία αθλητή / αθλήτριας</h3><form id="athF"><div class="fgrid">
     <label class="fld">Όνομα<input name="first" value="${esc(a.first)}"></label>
     <label class="fld">Επώνυμο<input name="last" value="${esc(a.last)}"></label>
     <label class="fld">Χαϊδευτικό (τίτλος)<input name="nick" value="${esc(a.nick)}"></label>
@@ -765,23 +774,8 @@ document.getElementById('imgIn').addEventListener('change',async e=>{
   }catch(err){alert('Δεν μπόρεσα να διαβάσω αυτή την εικόνα.');}
 });
 
-/* ---------- backup ---------- */
+/* ---------- αρχεία: Save / Save as / Load / ΝΕΟ / backup ---------- */
 function download(name,content,type){const b=new Blob([content],{type}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
-function doBackup(){
-  S.lastBackup=new Date().toISOString(); S.dirty=false;
-  const t=todayISO();
-  download(`Pletou_asfaleias.json`,JSON.stringify(S),'application/json');
-  persist(); render(); toast('💾 Το αρχείο ασφαλείας κατέβηκε στα «Λήψεις» (Downloads)',4500);
-}
-document.getElementById('bkIn').addEventListener('change',e=>{
-  const file=e.target.files[0]; e.target.value=''; if(!file) return;
-  const fr=new FileReader(); fr.onload=()=>{ try{ const d=JSON.parse(fr.result);
-      if(d.app!=='Pletou'||!Array.isArray(d.individual)) throw 0;
-      if(d.savedAt!==S.savedAt&&!confirm(`Άνοιγμα αρχείου;\n\nΤα δεδομένα αυτής της συσκευής θα αντικατασταθούν με του αρχείου (${d.individual.length} ατομικά αποτελέσματα, τελευταία αλλαγή ${d.savedAt?fmtDate(d.savedAt.slice(0,10)):'—'}).`)) return;
-      S=d; S.settings=S.settings||{limA:3,limB:4}; S.dirty=false; persist(); if(fileHandle&&filePerm==='granted') writeFile(); render(); toast('✔ Φορτώθηκαν τα δεδομένα του αρχείου');
-    }catch(err){alert('Αυτό δεν είναι αρχείο ασφαλείας του Πλετού.');} };
-  fr.readAsText(file);
-});
 function doCSV(){
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const rows=[['Ημερομηνία','Κατηγορία','Διοργανωτής','Αγώνας','Εγκατάσταση','Πισίνα','Στυλ','Μέτρα','Χρόνος','Θέση','Συμμετοχές','Παρατηρήσεις']];
@@ -789,63 +783,105 @@ function doCSV(){
   download(`Pletou_atomika_${todayISO()}.csv`,'﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv;charset=utf-8');
 }
 
-/* ---------- Drive file link (File System Access, Chrome υπολογιστή) ---------- */
 function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('pletou_fs',1); r.onupgradeneeded=()=>r.result.createObjectStore('kv'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);});}
 async function kvGet(k){try{const db=await idb(); return await new Promise(res=>{const q=db.transaction('kv').objectStore('kv').get(k); q.onsuccess=()=>res(q.result); q.onerror=()=>res(null);});}catch(e){return null;}}
 async function kvSet(k,v){try{const db=await idb(); await new Promise(res=>{const tx=db.transaction('kv','readwrite'); const st=tx.objectStore('kv'); v==null?st.delete(k):st.put(v,k); tx.oncomplete=res; tx.onerror=res;});}catch(e){}}
 const JSONTYPE=[{description:'Αρχείο Πλετού',accept:{'application/json':['.json']}}];
+let bkFolders=[]; // [{name,handle,ok}]
 async function initFile(){
   if(!FSA) return;
-  fileHandle=await kvGet('handle'); if(!fileHandle) return;
-  try{ filePerm=await fileHandle.queryPermission({mode:'readwrite'}); }catch(e){ filePerm='prompt'; }
-  if(filePerm==='granted') await syncFromFile(false);
+  fileHandle=await kvGet('file')||null;
+  const list=await kvGet('bkdirs')||[];
+  bkFolders=[];
+  for(const hd of list){ let ok=false; try{ ok=(await hd.queryPermission({mode:'readwrite'}))==='granted'; }catch(e){} bkFolders.push({name:hd.name,handle:hd,ok}); }
   render();
 }
-async function connectExisting(){
-  try{ const [h]=await window.showOpenFilePicker({types:JSONTYPE}); await useHandle(h,true); }
-  catch(e){ if(e.name!=='AbortError') alert('Δεν έγινε σύνδεση: '+e.message); }
+async function askPerm(h){
+  try{ if((await h.queryPermission({mode:'readwrite'}))==='granted') return true;
+       return (await h.requestPermission({mode:'readwrite'}))==='granted'; }catch(e){ return false; }
 }
-async function connectNew(){
-  try{ const h=await window.showSaveFilePicker({suggestedName:'Pletou_asfaleias.json',types:JSONTYPE}); await useHandle(h,false); }
-  catch(e){ if(e.name!=='AbortError') alert('Δεν έγινε σύνδεση: '+e.message); }
+function dataText(){ return JSON.stringify({...S,dirty:false}); }
+function afterSaved(name){ S.dirty=false; S.fileSavedAt=new Date().toISOString(); S.fileName=name; persist(); }
+async function backupTo(name,txt){
+  let ok=0, bad=[];
+  const base=name.replace(/\.json$/i,'');
+  for(const f of bkFolders){
+    try{
+      if(!(await askPerm(f.handle))) throw 0; f.ok=true;
+      const fh=await f.handle.getFileHandle(name,{create:true}); let w=await fh.createWritable(); await w.write(txt); await w.close();
+      const bd=await f.handle.getDirectoryHandle('backup',{create:true});
+      const bh=await bd.getFileHandle(`${base}__${stampName(true)}.json`,{create:true}); w=await bh.createWritable(); await w.write(txt); await w.close();
+      const old=[]; for await (const [n,e] of bd.entries()){ if(e.kind==='file'&&n.startsWith(base+'__')&&n.endsWith('.json')) old.push(n); }
+      old.sort(); while(old.length>5) await bd.removeEntry(old.shift());
+      ok++;
+    }catch(e){ console.warn(e); f.ok=false; bad.push(f.name); }
+  }
+  return {ok,bad};
 }
-async function useHandle(h,readFirst){
-  fileHandle=h; await kvSet('handle',h);
-  filePerm=await h.queryPermission({mode:'readwrite'});
-  if(filePerm!=='granted') filePerm=await h.requestPermission({mode:'readwrite'});
-  if(filePerm==='granted'){ if(readFirst) await syncFromFile(true); else { await writeFile(); toast('☁️ Το αρχείο φτιάχτηκε: '+esc(h.name)); } }
+async function writeTo(h){
+  S.fileSavedAt=new Date().toISOString(); S.fileName=h.name;
+  const txt=dataText();
+  const w=await h.createWritable(); await w.write(txt); await w.close();
+  afterSaved(h.name);
+  const r=await backupTo(h.name,txt);
   render();
+  toast(`💾 Σώθηκε: ${esc(h.name)}`+(bkFolders.length?` · backup σε ${r.ok}/${bkFolders.length} φακέλους`:'')+(r.bad.length?`<br>⚠️ Δεν έγινε backup σε: ${esc(r.bad.join(', '))}`:''), r.bad.length?7000:3500);
 }
-async function reconnect(){
-  if(!fileHandle) return;
-  try{ filePerm=await fileHandle.requestPermission({mode:'readwrite'}); }catch(e){ filePerm='prompt'; }
-  if(filePerm==='granted') await syncFromFile(false);
-  render();
+async function doSaveAs(){
+  const name=`${stampName()}_pletou.json`;
+  if(!FSA){ S.fileSavedAt=new Date().toISOString(); download(name,dataText(),'application/json'); afterSaved(name); render(); toast('💾 Κατέβηκε στις «Λήψεις»: '+esc(name),4500); return; }
+  try{
+    const opts={suggestedName:name,types:JSONTYPE}; if(fileHandle) opts.startIn=fileHandle;
+    const h=await window.showSaveFilePicker(opts);
+    fileHandle=h; await kvSet('file',h); await writeTo(h);
+  }catch(e){ if(e.name!=='AbortError') alert('Δεν έγινε το Save as: '+e.message); }
 }
-async function readFileData(){
-  const f=await fileHandle.getFile(); const txt=await f.text(); if(!txt.trim()) return null;
-  const d=JSON.parse(txt); if(d.app!=='Pletou'||!Array.isArray(d.individual)) throw new Error('δεν είναι αρχείο του Πλετού'); return d;
+async function doSave(){
+  if(!FSA||!fileHandle) return doSaveAs();
+  try{
+    if(!(await askPerm(fileHandle))){ alert('Δεν δόθηκε άδεια για το αρχείο '+fileHandle.name+'. Κάνε Save as.'); return; }
+    await writeTo(fileHandle);
+  }catch(e){ console.warn(e); if(confirm('⚠️ Δεν μπόρεσα να γράψω στο '+fileHandle.name+' (ίσως μετακινήθηκε ή σβήστηκε).\n\nΝα κάνω Save as σε νέο αρχείο;')) doSaveAs(); }
 }
-async function syncFromFile(firstLink){
-  let d;
-  try{ d=await readFileData(); }catch(e){ if(e.name==='NotAllowedError'){filePerm='prompt';return;} alert('Πρόβλημα με το αρχείο '+fileHandle.name+': '+e.message); return; }
-  if(!d){ await writeFile(); return; }
-  const ft=d.savedAt||'', lt=S.savedAt||'';
-  if(ft===lt){ return; }
-  let takeFile = ft>lt;
-  if(firstLink) takeFile=confirm(`Ποια δεδομένα να κρατήσω;\n\nΑρχείο Drive: ${d.individual.length} ατομικά, αλλαγή ${ft?fmtDate(ft.slice(0,10)):'—'}\nΑυτός ο υπολογιστής: ${S.individual.length} ατομικά, αλλαγή ${lt?fmtDate(lt.slice(0,10)):'—'}\n\nOK = του αρχείου Drive · Άκυρο = του υπολογιστή`);
-  if(takeFile){ S=d; S.settings=S.settings||{limA:3,limB:4}; S.orgsExtra=S.orgsExtra||[]; S.images=S.images||{}; S.orgLogos=S.orgLogos||{}; S.dirty=false; persist(); toast('☁️ Φορτώθηκαν τα πιο πρόσφατα από το Drive'); }
-  else await writeFile();
+function useData(d,name,h){
+  S=d; fixS(); S.dirty=false; S.fileName=name; if(!S.fileSavedAt) S.fileSavedAt=S.savedAt||'';
+  persist(); chartSel=null; F={pool:'',stroke:'',dist:'',q:'',year:''}; render();
+  toast('📂 Φορτώθηκε: '+esc(name)+` (${S.individual.length} ατομικά)`);
 }
-let wTimer=null, writing=Promise.resolve();
-function scheduleWrite(){ if(!fileHandle||filePerm!=='granted') return; clearTimeout(wTimer); wTimer=setTimeout(()=>{writing=writing.then(writeFile);},700); }
-async function writeFile(){
-  if(!fileHandle||filePerm!=='granted') return false;
-  try{ const w=await fileHandle.createWritable(); await w.write(JSON.stringify({...S,dirty:false})); await w.close();
-       S.dirty=false; S.lastBackup=new Date().toISOString(); persist(); renderHeader(); return true; }
-  catch(e){ console.warn(e); filePerm='prompt'; renderHeader(); toast('⚠️ Δεν μπόρεσα να γράψω στο αρχείο του Drive. Πάτα «Σύνδεση».',5000); return false; }
+function checkData(txt){ const d=JSON.parse(txt); if(d.app!=='Pletou'||!Array.isArray(d.individual)) throw new Error('bad'); return d; }
+function okToDiscard(){ return !S.dirty||confirm('⚠️ Υπάρχουν αλλαγές χωρίς Save. Θα χαθούν.\n\nΣυνέχεια;'); }
+async function doLoad(){
+  if(!okToDiscard()) return;
+  if(!FSA){ document.getElementById('bkIn').click(); return; }
+  try{
+    const opts={types:JSONTYPE}; if(fileHandle) opts.startIn=fileHandle;
+    const [h]=await window.showOpenFilePicker(opts);
+    const d=checkData(await (await h.getFile()).text());
+    fileHandle=h; await kvSet('file',h); useData(d,h.name,h);
+  }catch(e){ if(e.name==='AbortError') return; alert(e.message==='bad'||e instanceof SyntaxError?'Αυτό δεν είναι αρχείο του Πλετού.':'Δεν άνοιξε το αρχείο: '+e.message); }
 }
-window.addEventListener('focus',async()=>{ if(fileHandle&&filePerm==='granted'&&!S.dirty){ const before=S.savedAt; await syncFromFile(false); if(S.savedAt!==before) render(); } });
+document.getElementById('bkIn').addEventListener('change',e=>{
+  const file=e.target.files[0]; e.target.value=''; if(!file) return;
+  const fr=new FileReader(); fr.onload=()=>{ try{ useData(checkData(fr.result),file.name); }catch(err){alert('Αυτό δεν είναι αρχείο του Πλετού.');} };
+  fr.readAsText(file);
+});
+async function doNew(){
+  if(!confirm('🆕 ΝΕΟ: θα αδειάσουν ΟΛΑ (αποτελέσματα, πρόγραμμα, όρια, φωτογραφίες).\n\nΣίγουρα;')) return;
+  if(S.dirty&&!confirm('⚠️ Υπάρχουν αλλαγές χωρίς Save. Θα χαθούν.\n\nΣίγουρα;')) return;
+  S=fresh(); fileHandle=null; await kvSet('file',null); chartSel=null; F={pool:'',stroke:'',dist:'',q:'',year:''};
+  persist(); tab='set'; render(); toast('🆕 Άδειο Πλετού. Γράψε τα στοιχεία του αθλητή.');
+}
+async function bkAdd(){
+  try{ const d=await window.showDirectoryPicker({mode:'readwrite'});
+    if(bkFolders.some(f=>f.name===d.name)&&!confirm('Υπάρχει ήδη φάκελος με όνομα «'+d.name+'». Να μπει κι αυτός;')) return;
+    bkFolders.push({name:d.name,handle:d,ok:true}); await kvSet('bkdirs',bkFolders.map(f=>f.handle)); render(); toast('📁 Προστέθηκε φάκελος backup: '+esc(d.name));
+  }catch(e){ if(e.name!=='AbortError') alert('Δεν προστέθηκε: '+e.message); }
+}
+async function bkDel(i){
+  const f=bkFolders[i]; if(!f||!confirm('Αφαίρεση του φακέλου «'+f.name+'» από τη λίστα backup;\n(Τα αρχεία του δεν σβήνονται.)')) return;
+  bkFolders.splice(i,1); await kvSet('bkdirs',bkFolders.map(f=>f.handle)); render();
+}
+window.addEventListener('beforeunload',e=>{ if(S&&S.dirty){ e.preventDefault(); e.returnValue=''; } });
 
 /* ---------- print ---------- */
 function doPrint(o){
@@ -871,15 +907,16 @@ document.addEventListener('click',e=>{
   const del=(key,label)=>{const r=find(S[key]); if(r&&confirm(`Διαγραφή;\n\n${label(r)}`)){S[key]=S[key].filter(x=>x!==r); save(); render(); toast('🗑️ Διαγράφηκε');}};
   switch(act){
     case 'print': doPrint(t.dataset.o); break;
-    case 'reconnect': reconnect(); break;
-    case 'linkOpen': connectExisting(); break;
-    case 'linkNew': connectNew(); break;
-    case 'unlink': if(confirm('Αποσύνδεση από το αρχείο; (Το αρχείο στο Drive δεν σβήνεται.)')){fileHandle=null;filePerm='none';kvSet('handle',null);render();} break;
-    case 'openfile': document.getElementById('bkIn').click(); break;
+    case 'fsave': doSave(); break;
+    case 'fsaveas': doSaveAs(); break;
+    case 'fload': doLoad(); break;
+    case 'fnew': doNew(); break;
+    case 'bkAdd': bkAdd(); break;
+    case 'bkDel': bkDel(+t.dataset.i); break;
     case 'toggleEmpty': S.settings.hideEmpty=!S.settings.hideEmpty; persist(); render(); break;
     case 'close': closeDlg(); break;
-    case 'backup': doBackup(); break;
-    case 'restore': document.getElementById('bkIn').click(); break;
+    case 'limAddCol': limAddCol(); break;
+    case 'limDelCol': limDelCol(+t.dataset.i); break;
     case 'csv': doCSV(); break;
     case 'addInd': indForm({}); break;
     case 'editInd': indForm(find(S.individual)); break;
@@ -909,7 +946,6 @@ document.addEventListener('submit',e=>{
 });
 
 load(); render(); initFile();
-if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
