@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Πλετού – Κολύμβηση</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b2545">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{
   --navy:#0b2545; --navy2:#13315c; --aqua:#13c4d6; --aqua2:#0ea5b7; --sky:#eaf5fb;
@@ -946,6 +950,7 @@ document.addEventListener('submit',e=>{
 });
 
 load(); render(); initFile();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 </script>
 </body>
 </html>
