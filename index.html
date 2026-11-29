@@ -328,7 +328,7 @@ function renderHeader(){
   const sub=[fullName(),a.club,a.am?'ΑΜ '+a.am:''].filter(Boolean).map(esc).join(' · ');
   document.getElementById('hdr').innerHTML=`
     ${im.photo?`<img class="avatar" src="${im.photo}" alt="">`:`<div class="avatar">🏊‍♀️</div>`}
-    <div class="htitle"><h1><span>${esc(a.nick||'Πλετού')}</span></h1>
+    <div class="htitle"><h1><span>Πλετού</span></h1>
       <div class="sub">${sub||'Πάτα 📂 Load για να ανοίξεις αρχείο ή ⚙️ Ρυθμίσεις για νέο αθλητή'}</div></div>
     <div class="hlogos">${im.club?`<img src="${im.club}" alt="σωματείο" title="${esc(a.club)}">`:''}${im.koe?`<img src="${im.koe}" alt="ΚΟΕ" title="ΚΟΕ">`:''}</div>
     <div class="fbar noprint">
@@ -809,7 +809,6 @@ function vSet(){
    <div class="card"><h3>👤 Στοιχεία αθλητή / αθλήτριας</h3><form id="athF"><div class="fgrid">
     <label class="fld">Όνομα<input name="first" value="${esc(a.first)}"></label>
     <label class="fld">Επώνυμο<input name="last" value="${esc(a.last)}"></label>
-    <label class="fld">Χαϊδευτικό (τίτλος)<input name="nick" value="${esc(a.nick)}"></label>
     <label class="fld">ΑΜ<input name="am" value="${esc(a.am)}"></label>
     <label class="fld">Έτος γέννησης<input name="born" value="${esc(a.born)}"></label>
     <label class="fld">Σωματείο<input name="club" value="${esc(a.club)}"></label>
@@ -1015,7 +1014,7 @@ document.addEventListener('input',e=>{
   const t=e.target; if(t.dataset.f==='q'){F.q=t.value; const pos=t.selectionStart; render(); const n=document.querySelector('[data-f="q"]'); n.focus(); n.setSelectionRange(pos,pos);}
 });
 document.addEventListener('submit',e=>{
-  if(e.target.id==='athF'){e.preventDefault(); const f=e.target; ['first','last','nick','am','born','club'].forEach(k=>S.athlete[k]=f[k].value.trim()); save(); render(); toast('✔ Αποθηκεύτηκαν τα στοιχεία');}
+  if(e.target.id==='athF'){e.preventDefault(); const f=e.target; ['first','last','am','born','club'].forEach(k=>S.athlete[k]=f[k].value.trim()); save(); render(); toast('✔ Αποθηκεύτηκαν τα στοιχεία');}
   if(e.target.id==='orgF'){e.preventDefault(); const v=e.target.o.value.trim(); if(v&&!orgNames().some(o=>norm(o)===norm(v))){S.orgsExtra.push(v); save(); render();}}
 });
 
