@@ -215,7 +215,7 @@ footer.copy{max-width:1150px;margin:-40px auto 0;padding:0 14px 24px;text-align:
 <header class="top"><div class="hwrap" id="hdr"></div></header>
 <nav class="tabs"><div class="tabsin" id="tabs"></div></nav>
 <main id="main"></main>
-<footer class="copy">© 2026 Ιγνάτιος Σουβατζής (babounias) · Με επιφύλαξη παντός δικαιώματος</footer>
+<footer class="copy">έκδοση 1.0 · © 2026 Ιγνάτιος Σουβατζής (Μπούνιας) · Με επιφύλαξη παντός δικαιώματος</footer>
 <dialog id="dlg"><div class="dlg" id="dlgin"></div></dialog>
 <div id="toast"></div>
 <input type="file" id="imgIn" accept="image/*" hidden>
@@ -259,6 +259,7 @@ function parseT(s){
 function fmtDate(d){ if(!d) return ''; const [y,m,dd]=d.split('-'); return `${+dd}/${+m}/${y}`; }
 function fmtStamp(iso){ const t=new Date(iso); if(isNaN(t)) return '—'; return `${t.getDate()}/${t.getMonth()+1}/${t.getFullYear()} ${pad(t.getHours())}:${pad(t.getMinutes())}`; }
 function stampName(sec){ const t=new Date(); return `${t.getFullYear()}_${pad(t.getMonth()+1)}_${pad(t.getDate())}_${pad(t.getHours())}-${pad(t.getMinutes())}${sec?'-'+pad(t.getSeconds()):''}`; }
+const dayName=()=>{const t=new Date();return `${t.getFullYear()}_${pad(t.getMonth()+1)}_${pad(t.getDate())}`};
 const todayISO=()=>{const t=new Date();return `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`};
 const daysBetween=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 const evName=(r)=>`${r.dist}μ ${r.stroke}`;
@@ -796,7 +797,7 @@ function vSet(){
   let h=`<div class="bar"><h2>⚙️ Ρυθμίσεις</h2></div>`+`
   <div class="card"><h3>💾 Αρχείο & Backup</h3>
    <p style="margin-top:0" class="small">Τρέχον αρχείο: <b>${esc(fileHandle?fileHandle.name:(S.fileName||'— (δεν έχει σωθεί ακόμα)'))}</b> · Τελευταίο σώσιμο: <b>${S.fileSavedAt?fmtStamp(S.fileSavedAt):'—'}</b></p>
-   <p class="small muted">💾 <b>Save</b> = γράφει πάνω στο ίδιο αρχείο · 💾 <b>Save as</b> = νέο αρχείο με όνομα π.χ. ${stampName()}_pletou.json · 📂 <b>Load</b> = ανοίγει αρχείο · 🆕 <b>ΝΕΟ</b> = άδειασμα για νέο αθλητή.</p>
+   <p class="small muted">💾 <b>Save</b> = γράφει πάνω στο ίδιο αρχείο · 💾 <b>Save as</b> = νέο αρχείο με όνομα π.χ. ${dayName()}_pletou.json · 📂 <b>Load</b> = ανοίγει αρχείο · 🆕 <b>ΝΕΟ</b> = άδειασμα για νέο αθλητή.</p>
    ${FSA?`<div class="sec-title" style="margin-top:10px">📁 Φάκελοι backup σε αυτόν τον υπολογιστή</div>
      <p class="small muted" style="margin-top:0">Σε κάθε Save / Save as γράφεται αντίγραφο με το ίδιο όνομα σε κάθε φάκελο εδώ (π.χ. X: και C:), και μέσα στον υποφάκελο <b>backup</b> κρατιούνται τα 5 τελευταία σωσίματα με ημερομηνία-ώρα. Η λίστα είναι μόνο για αυτόν τον υπολογιστή.</p>
      ${bkFolders.length?bkFolders.map((f,i)=>`<div class="bfold">📁 <b>${esc(f.name)}</b><span class="small ${f.ok?'good':'muted'}">${f.ok?'✓':'θα ζητηθεί έγκριση στο Save'}</span><button class="ib" data-act="bkDel" data-i="${i}" title="Αφαίρεση">🗑️</button></div>`).join(''):'<div class="small muted" style="margin-bottom:6px">Δεν έχει δηλωθεί κανένας φάκελος.</div>'}
@@ -898,7 +899,7 @@ async function writeTo(h){
   toast(`💾 Σώθηκε: ${esc(h.name)}`+(bkFolders.length?` · backup σε ${r.ok}/${bkFolders.length} φακέλους`:'')+(r.bad.length?`<br>⚠️ Δεν έγινε backup σε: ${esc(r.bad.join(', '))}`:''), r.bad.length?7000:3500);
 }
 async function doSaveAs(){
-  const name=`${stampName()}_pletou.json`;
+  const name=`${dayName()}_pletou.json`;
   if(!FSA){ S.fileSavedAt=new Date().toISOString(); download(name,dataText(),'application/json'); afterSaved(name); render(); toast('💾 Κατέβηκε στις «Λήψεις»: '+esc(name),4500); return; }
   try{
     const opts={suggestedName:name,types:JSONTYPE}; if(fileHandle) opts.startIn=fileHandle;
